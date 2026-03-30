@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今日運勢占卜</title>
+    <style>
+        /* 簡潔美觀的 CSS 設計 */
+        body {
+            font-family: 'Microsoft JhengHei', sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+        #result {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #e74c3c;
+            height: 60px;
+            margin: 1rem 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.2s;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>今日運勢占卜</h1>
+    <div id="result">準備好抽籤了嗎？</div>
+    <button onclick="drawFortune()">開始抽籤</button>
+</div>
+
+<script>
+    // JavaScript 邏輯：隨機顯示結果
+    function drawFortune() {
+        const fortunes = ['大吉 🌟', '中吉 ✨', '小吉 😊', '凶 💀'];
+        const randomIndex = Math.floor(Math.random() * fortunes.length);
+        const resultElement = document.getElementById('result');
+        
+        // 增加一點點動畫效果感
+        resultElement.style.opacity = 0;
+        setTimeout(() => {
+            resultElement.innerText = fortunes[randomIndex];
+            resultElement.style.opacity = 1;
+        }, 200);
+    }
+</script>
+
+</body>
+</html>
